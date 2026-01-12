@@ -1,0 +1,205 @@
+:root {
+    --bg: #121212;
+    --card: #1f1f1f;
+    --text: #ffffff;
+    --muted: #9e9e9e;
+    --green: #1db954;
+    --hover: #1ed760;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 60px; /* space for bottom nav */
+}
+
+/* HEADER */
+header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+header h1 {
+    font-size: 22px;
+    color: var(--green);
+    font-weight: bold;
+}
+header input {
+    margin-left: 15px;
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    background: #2a2a2a;
+    color: white;
+    transition: background 0.3s;
+}
+header input:focus {
+    background: #333;
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    background: #1a1a1a;
+    padding: 10px 0;
+    position: sticky;
+    top: 60px;
+    z-index: 99;
+}
+.tabs span {
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+.tabs span:hover {
+    color: var(--hover);
+}
+.tabs .active {
+    color: var(--green);
+    font-weight: 600;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 4px;
+}
+
+/* BANNER */
+.banner {
+    margin: 15px;
+    border-radius: 16px;
+    padding: 25px;
+    background: linear-gradient(135deg, #ff9068, #ff4b7d);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    animation: fadeIn 1s ease-in;
+}
+.banner h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+/* SECTION */
+.section {
+    padding: 15px;
+}
+.section h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-left: 4px solid var(--green);
+    padding-left: 8px;
+}
+
+/* APP CARD */
+.app {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.app:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.6);
+}
+.app img {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    margin-right: 15px;
+    object-fit: contain;
+    background: white;
+    padding: 5px;
+}
+.app-info {
+    flex: 1;
+}
+.app-info h4 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+.app-info p {
+    font-size: 13px;
+    color: var(--muted);
+}
+.install {
+    background: var(--green);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+.install:hover {
+    background: var(--hover);
+    box-shadow: 0 0 10px var(--hover);
+}
+
+/* BOTTOM NAV */
+.bottom {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    font-size: 12px;
+    border-top: 1px solid #2a2a2a;
+}
+.bottom div {
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.bottom div:hover {
+    color: var(--hover);
+}
+.bottom .active {
+    color: var(--green);
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 18px;
+    }
+    .banner h2 {
+        font-size: 24px;
+    }
+    .app {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .app img {
+        margin-bottom: 10px;
+    }
+    .install {
+        align-self: flex-end;
+        margin-top: 8px;
+    }
+}
